@@ -2729,48 +2729,53 @@
     "rank": 19
    },
    {
-    "id": "inference-sh/skills/ai-video-generation",
-    "name": "ai-video-generation",
-    "repo": "inference-sh/skills",
+    "id": "heygen-com/hyperframes/hyperframes-cli",
+    "name": "hyperframes-cli",
+    "repo": "heygen-com/hyperframes",
     "lane": "video",
-    "value": 1675869,
+    "value": 2087088,
     "unit": "installs",
+    "source": "skills.sh",
     "rank": 20
-   },
-   {
-    "id": "inference-sh/skills/ai-avatar-video",
-    "name": "ai-avatar-video",
-    "repo": "inference-sh/skills",
-    "lane": "video",
-    "value": 1672086,
-    "unit": "installs",
-    "rank": 21
    },
    {
     "id": "remotion-dev/skills/remotion-best-practices",
     "name": "remotion-best-practices",
     "repo": "remotion-dev/skills",
     "lane": "video",
-    "value": 484819,
+    "value": 1194406,
     "unit": "installs",
-    "rank": 22
+    "source": "skills.sh",
+    "rank": 21
    },
    {
-    "id": "heygen-com/hyperframes/hyperframes-cli",
-    "name": "hyperframes-cli",
-    "repo": "heygen-com/hyperframes",
+    "id": "heygen-com/heygen-cli/heygen-cli",
+    "name": "heygen-cli",
+    "repo": "heygen-com/heygen-cli",
     "lane": "video",
-    "value": 406625,
+    "value": 31,
     "unit": "installs",
-    "rank": 23
+    "source": "skills.sh",
+    "rank": 22
    },
    {
     "id": "runcomfy-com/skills/video-edit",
     "name": "video-edit",
     "repo": "runcomfy-com/skills",
     "lane": "video",
-    "value": 403785,
+    "value": 12,
     "unit": "installs",
+    "source": "skills.sh",
+    "rank": 23
+   },
+   {
+    "id": "runcomfy-com/skills/generate-video",
+    "name": "generate-video",
+    "repo": "runcomfy-com/skills",
+    "lane": "video",
+    "value": 4,
+    "unit": "installs",
+    "source": "skills.sh",
     "rank": 24
    },
    {

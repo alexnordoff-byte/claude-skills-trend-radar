@@ -2,7 +2,7 @@
 
 **The weekly refresh is no longer done by an agent.** GitHub Actions runs
 `.github/workflows/weekly-radar.yml` every Tuesday at 09:00 UTC: it fetches
-live star counts, rebuilds the page and commits. That job is deterministic
+GitHub stars and Skills.sh video installs, rebuilds the page and commits. That job is deterministic
 and needs no judgement.
 
 What is left for a human (or an agent asked to help) is **curating
@@ -56,15 +56,15 @@ the floor that were missing, one of which belonged at number five.
   machine-generated boilerplate. Record every rejection and its reason in
   the `rejected` block of `data/skills.json`, so the next pass does not
   re-litigate the same repos.
-- **Do not touch the `video` lane.** Its five rows are ranked by
-  claudemarketplaces install counts, frozen since 2026-08-21 and labelled
-  as frozen on the page. Revisit the whole lane only when a live source of
-  per-skill usage data exists again.
+- **`video`** ranks curated video skills by per-skill installs from Skills.sh.
+  Check that each candidate has a real `SKILL.md` and a searchable count
+  for its exact repository and skill name.
 
 ## After editing
 
 ```bash
 node scripts/fetch-stars.js   # refresh data/stars.json
+node scripts/fetch-video-installs.js  # refresh data/video-installs.json
 node build.js                 # regenerate index.html, append a snapshot
 ```
 

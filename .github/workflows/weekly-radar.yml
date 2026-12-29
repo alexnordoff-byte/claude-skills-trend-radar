@@ -29,6 +29,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/fetch-stars.js
 
+      - name: Fetch video skill installs
+        run: node scripts/fetch-video-installs.js
+
       - name: Build page
         run: node build.js
 

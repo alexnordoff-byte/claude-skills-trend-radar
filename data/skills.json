@@ -1,5 +1,5 @@
 {
-  "comment": "Curated rows. 'dev' lane is ranked by live GitHub stars of the parent repo; 'bots', 'slides' and 'creative' lanes are ranked the same way, by stars of the parent repo; 'video' lane is ranked by claudemarketplaces install counts, which have been frozen since 2026-08-21 and are labelled as such on the page. Lanes bots/slides/creative were added 2026-10-29; star counts in 'bots' are small outside one outlier because the niche is young.",
+  "comment": "Curated rows. 'dev' lane is ranked by live GitHub stars of the parent repo; 'bots', 'slides' and 'creative' lanes are ranked the same way, by stars of the parent repo; 'video' lane is ranked by live per-skill installs from Skills.sh. Lanes bots/slides/creative were added 2026-10-29; star counts in 'bots' are small outside one outlier because the niche is young.",
   "dev": [
     { "name": "brainstorming", "repo": "obra/superpowers", "desc": "Заставляет проговорить замысел до первой строки кода: цель, ограничения, критерии готовности." },
     { "name": "systematic-debugging", "repo": "obra/superpowers", "desc": "Разбор бага по шагам от симптома к причине, без догадок и правок наугад." },
@@ -56,10 +56,10 @@
     { "name": "story-illustrator", "repo": "hassancs91/claude-image-generation", "desc": "Иллюстрирует историю по сценам, сохраняя героев и стиль одинаковыми от картинки к картинке." }
   ],
   "video": [
-    { "name": "ai-video-generation", "repo": "inference-sh/skills", "installs": 1675869, "desc": "Генерирует видео через inference.sh: Veo, Seedance, Wan, Grok и ещё сорок с лишним моделей." },
-    { "name": "ai-avatar-video", "repo": "inference-sh/skills", "installs": 1672086, "desc": "Делает говорящие головы и аватар-видео из командной строки inference.sh." },
-    { "name": "remotion-best-practices", "repo": "remotion-dev/skills", "installs": 484819, "desc": "Точка входа в скиллы Remotion — видео, собранное из React-компонентов кодом." },
-    { "name": "hyperframes-cli", "repo": "heygen-com/hyperframes", "installs": 406625, "desc": "Командная строка HeyGen для сборки и рендера видео-композиций HyperFrames." },
-    { "name": "video-edit", "repo": "runcomfy-com/skills", "installs": 403785, "desc": "Монтирует готовое видео на RunComfy через роутер моделей." }
+    { "name": "generate-video", "repo": "runcomfy-com/skills", "desc": "Генерирует видео по тексту, изображению или референсу через модели RunComfy, включая Seedance, Wan и Kling." },
+    { "name": "heygen-cli", "repo": "heygen-com/heygen-cli", "desc": "Создаёт ролики с аватарами и переводит видео через командную строку HeyGen." },
+    { "name": "remotion-best-practices", "repo": "remotion-dev/skills", "desc": "Точка входа в скиллы Remotion — видео, собранное из React-компонентов кодом." },
+    { "name": "hyperframes-cli", "repo": "heygen-com/hyperframes", "desc": "Командная строка HeyGen для сборки и рендера видео-композиций HyperFrames." },
+    { "name": "video-edit", "repo": "runcomfy-com/skills", "desc": "Монтирует готовое видео на RunComfy через роутер моделей." }
   ]
 }

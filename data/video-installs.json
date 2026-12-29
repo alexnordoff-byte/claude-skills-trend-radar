@@ -1,0 +1,11 @@
+{
+ "fetchedAt": "2026-12-29",
+ "source": "skills.sh",
+ "installs": {
+  "runcomfy-com/skills/generate-video": 4,
+  "heygen-com/heygen-cli/heygen-cli": 31,
+  "remotion-dev/skills/remotion-best-practices": 1194406,
+  "heygen-com/hyperframes/hyperframes-cli": 2087088,
+  "runcomfy-com/skills/video-edit": 12
+ }
+}

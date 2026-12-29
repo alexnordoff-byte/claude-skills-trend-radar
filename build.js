@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Builds index.html from data/skills.json + data/stars.json + data/history.json.
-// Deterministic: no network, no judgement. The weekly agent refreshes the data
-// files, runs this, and commits. Run: node build.js
+// Builds index.html from the catalog, latest metric snapshots and history.
+// No network. GitHub Actions fetches the data before running this builder.
 
 const fs = require("fs");
 
 const skills = JSON.parse(fs.readFileSync("data/skills.json", "utf8"));
 const stars = JSON.parse(fs.readFileSync("data/stars.json", "utf8"));
+const video = JSON.parse(fs.readFileSync("data/video-installs.json", "utf8"));
 const history = JSON.parse(fs.readFileSync("data/history.json", "utf8"));
 
 const today = new Date().toISOString().slice(0, 10);
@@ -27,8 +27,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 
 // ---- assemble rows -------------------------------------------------------
 const rows = [];
-// Table order: dev, video, then the newer lanes. Video stays right after dev so its
-// row numbers (and therefore its week-over-week movement) are unchanged.
+// Table order: dev, video, then the newer lanes. Sort each lane by its own metric.
 const LANES = {
   dev: "разработка",
   video: "видео",
@@ -46,9 +45,15 @@ function starLane(lane) {
   rows.push(...part.sort((a, b) => b.value - a.value));
 }
 starLane("dev");
-for (const s of skills.video) {
-  rows.push({ id: `${s.repo}/${s.name}`, ...s, lane: "video", value: s.installs, unit: "installs" });
-}
+const videoRows = skills.video.map((s) => {
+  const id = `${s.repo}/${s.name}`;
+  const value = video.installs[id];
+  if (!Number.isSafeInteger(value) || value < 0) {
+    throw new Error(`Missing or invalid Skills.sh install count for ${id}`);
+  }
+  return { ...s, id, lane: "video", value, unit: "installs", source: video.source };
+});
+rows.push(...videoRows.sort((a, b) => b.value - a.value));
 for (const lane of ["bots", "slides", "creative"]) starLane(lane);
 
 // ---- movement vs previous snapshot --------------------------------------
@@ -57,6 +62,10 @@ for (const r of rows) {
   r.rank = ++rank;
   const was = prevById[r.id];
   if (!was) { r.move = { label: "НОВОЕ", cls: "" }; continue; }
+  if (was.unit !== r.unit || was.source !== r.source) {
+    r.move = { label: "—", cls: "" };
+    continue;
+  }
   const d = r.value - was.value;
   r.delta = d;
   if (was.rank === r.rank) r.move = { label: "=", cls: "same" };
@@ -65,15 +74,13 @@ for (const r of rows) {
 }
 
 // ---- freshness ----------------------------------------------------------
-const staleDays = Math.floor((Date.parse(today) - Date.parse(skills.videoFrozenSince || "2026-08-21")) / 864e5);
 const warnings = [];
 if (stars.fetchedAt !== today) {
   warnings.push(`Живые данные по звёздам не обновлялись с ${ruDate(stars.fetchedAt)} — показаны прошлые числа.`);
 }
-warnings.push(
-  `Колонка «видео» ранжируется по установкам из claudemarketplaces.com, а тот ресурс не обновляет данные с ${ruDate("2026-08-21")} ` +
-  `(${staleDays} дн.). Эти пять строк заморожены и движение по ним не считается, пока не появится живой источник.`
-);
+if (video.fetchedAt !== today) {
+  warnings.push(`Данные по установкам видео не обновлялись с ${ruDate(video.fetchedAt)} — показаны прошлые числа.`);
+}
 
 const count = (lane) => String(rows.filter((r) => r.lane === lane).length);
 
@@ -96,6 +103,7 @@ const html = fs.readFileSync("template.html", "utf8")
   .replace("{{TOTAL}}", String(rows.length))
   .replace("{{DEV}}", count("dev"))
   .replace("{{VIDEO}}", count("video"))
+  .replace("{{VIDEO_DATE}}", ruDate(video.fetchedAt))
   .replace("{{BOTS}}", count("bots"))
   .replace("{{SLIDES}}", count("slides"))
   .replace("{{CREATIVE}}", count("creative"))
@@ -104,7 +112,7 @@ const html = fs.readFileSync("template.html", "utf8")
 fs.writeFileSync("index.html", html);
 
 // ---- append snapshot ----------------------------------------------------
-const snapshot = { week: today, items: rows.map((r) => ({ id: r.id, name: r.name, repo: r.repo, lane: r.lane, value: r.value, unit: r.unit, rank: r.rank })) };
+const snapshot = { week: today, items: rows.map((r) => ({ id: r.id, name: r.name, repo: r.repo, lane: r.lane, value: r.value, unit: r.unit, source: r.source, rank: r.rank })) };
 const kept = history.filter((s) => s.week !== today);
 kept.push(snapshot);
 while (kept.length > 8) kept.shift();
