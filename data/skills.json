@@ -38,7 +38,7 @@
     { "name": "telegram-bot-development", "repo": "nyxandro/telegram-bot-development-skill", "desc": "Telegram-боты и Mini Apps по живой документации Bot API: клавиатуры, вебхуки, платежи Stars, лимиты." },
     { "name": "telegram-bot-builder", "repo": "qwwiwi/agentos-skills", "desc": "Собирает Telegram-бота с нуля: архитектура, код, база данных, деплой, монетизация. aiogram или grammY." },
     { "name": "aiobot", "repo": "orihomie/aiobot-skill", "desc": "Дизайн-система интерфейса Telegram-бота на aiogram 3: навигация, списки, формы, обработка ошибок." },
-    { "name": "telegram-bot-aiogram", "repo": "Aztech-1729/telegram-skills", "desc": "Бот на aiogram 3: роутеры, типизированные колбэк-меню, middleware и диалоги на FSM." }
+    { "name": "aiogram-dialog-menus", "repo": "brianmok888/aiogram-dialog-menus-skill", "desc": "Интерактивные меню и пошаговые диалоги для Telegram-ботов на aiogram 3: кнопки, списки, календари и управление состояниями." }
   ],
   "slides": [
     { "name": "frontend-slides", "repo": "zarazhangrui/frontend-slides", "desc": "Анимированные HTML-презентации с нуля или из PowerPoint; помогает подобрать стиль тем, кто не дизайнер." },
