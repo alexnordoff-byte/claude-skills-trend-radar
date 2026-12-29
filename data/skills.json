@@ -10,7 +10,7 @@
     { "name": "frontend-design", "repo": "anthropics/skills", "desc": "Гайд Anthropic: как задать интерфейсу осмысленный визуальный курс вместо шаблонного." },
     { "name": "skill-creator", "repo": "anthropics/skills", "desc": "Создаёт и улучшает сами скиллы, измеряет, насколько они работают." },
     { "name": "ui-ux-pro-max", "repo": "nextlevelbuilder/ui-ux-pro-max-skill", "desc": "База знаний по UI и UX: 84 стиля, 192 палитры, подбор под веб и мобильные." },
-    { "name": "shadcn", "repo": "shadcn/ui", "desc": "Управление компонентами shadcn/ui: добавить, найти, починить, собрать композицию." },
+    { "name": "shadcn", "repo": "shadcn-ui/ui", "previousId": "shadcn/ui/shadcn", "desc": "Управление компонентами shadcn/ui: добавить, найти, починить, собрать композицию." },
     { "name": "mem-search", "repo": "thedotmack/claude-mem", "desc": "Ищет в памяти между сессиями: решали ли уже эту задачу и чем тогда кончилось." },
     { "name": "smart-explore", "repo": "thedotmack/claude-mem", "desc": "Поиск по коду через разбор синтаксиса, вместо вычитывания файлов целиком." },
     { "name": "design-taste-frontend", "repo": "leonxlnx/taste-skill", "desc": "Фронтенд-скилл с характером для лендингов и редизайнов — против генеричного результата." },

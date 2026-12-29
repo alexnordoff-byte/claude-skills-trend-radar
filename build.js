@@ -60,7 +60,7 @@ for (const lane of ["bots", "slides", "creative"]) starLane(lane);
 let rank = 0;
 for (const r of rows) {
   r.rank = ++rank;
-  const was = prevById[r.id];
+  const was = prevById[r.id] ?? prevById[r.previousId];
   if (!was) { r.move = { label: "НОВОЕ", cls: "" }; continue; }
   if (was.unit !== r.unit || was.source !== r.source) {
     r.move = { label: "—", cls: "" };
