@@ -2562,7 +2562,7 @@
     "name": "grill-me",
     "repo": "mattpocock/skills",
     "lane": "dev",
-    "value": 360686,
+    "value": 360696,
     "unit": "stars",
     "rank": 1
    },
@@ -2571,7 +2571,7 @@
     "name": "tdd",
     "repo": "mattpocock/skills",
     "lane": "dev",
-    "value": 360686,
+    "value": 360696,
     "unit": "stars",
     "rank": 2
    },
@@ -2598,7 +2598,7 @@
     "name": "frontend-patterns",
     "repo": "affaan-m/ECC",
     "lane": "dev",
-    "value": 331700,
+    "value": 331703,
     "unit": "stars",
     "rank": 5
    },
@@ -2607,7 +2607,7 @@
     "name": "backend-patterns",
     "repo": "affaan-m/ECC",
     "lane": "dev",
-    "value": 331700,
+    "value": 331703,
     "unit": "stars",
     "rank": 6
    },
@@ -2616,7 +2616,7 @@
     "name": "orca-cli",
     "repo": "stablyai/orca",
     "lane": "dev",
-    "value": 222856,
+    "value": 222864,
     "unit": "stars",
     "rank": 7
    },
@@ -2643,7 +2643,7 @@
     "name": "ui-ux-pro-max",
     "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
     "lane": "dev",
-    "value": 175740,
+    "value": 175742,
     "unit": "stars",
     "rank": 10
    },
@@ -2652,7 +2652,7 @@
     "name": "design-taste-frontend",
     "repo": "leonxlnx/taste-skill",
     "lane": "dev",
-    "value": 135010,
+    "value": 135011,
     "unit": "stars",
     "rank": 11
    },
@@ -2661,14 +2661,14 @@
     "name": "impeccable",
     "repo": "pbakaus/impeccable",
     "lane": "dev",
-    "value": 132950,
+    "value": 132953,
     "unit": "stars",
     "rank": 12
    },
    {
-    "id": "shadcn/ui/shadcn",
+    "id": "shadcn-ui/ui/shadcn",
     "name": "shadcn",
-    "repo": "shadcn/ui",
+    "repo": "shadcn-ui/ui",
     "lane": "dev",
     "value": 131979,
     "unit": "stars",
@@ -2697,7 +2697,7 @@
     "name": "ppt-master",
     "repo": "hugohe3/ppt-master",
     "lane": "dev",
-    "value": 87665,
+    "value": 87664,
     "unit": "stars",
     "rank": 16
    },
@@ -2715,7 +2715,7 @@
     "name": "emil-design-eng",
     "repo": "emilkowalski/skills",
     "lane": "dev",
-    "value": 69190,
+    "value": 69192,
     "unit": "stars",
     "rank": 18
    },
@@ -2864,7 +2864,7 @@
     "name": "gpt-image-2",
     "repo": "ConardLi/garden-skills",
     "lane": "creative",
-    "value": 17271,
+    "value": 17270,
     "unit": "stars",
     "rank": 34
    },
@@ -2873,7 +2873,7 @@
     "name": "beautiful-article",
     "repo": "ConardLi/garden-skills",
     "lane": "creative",
-    "value": 17271,
+    "value": 17270,
     "unit": "stars",
     "rank": 35
    },
