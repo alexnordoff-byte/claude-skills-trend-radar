@@ -11,8 +11,8 @@ judgement call and happens occasionally, not weekly.
 
 ## When to curate
 
-- A tracked repo was renamed, archived or deleted — the weekly job will
-  fail loudly on a missing repo. Fix the entry.
+- A tracked repo or skill was renamed, archived or deleted. The weekly page
+  names unavailable sources and publishes the rest. Fix catalog entries that moved.
 - Roughly monthly, look for newcomers:
 
   ```bash

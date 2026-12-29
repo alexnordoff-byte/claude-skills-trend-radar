@@ -8,29 +8,40 @@ async function fetchInstalls({ repo, name }) {
   const url = new URL("https://skills.sh/api/search");
   url.search = new URLSearchParams({ q: name, owner: repo.split("/")[0], limit: "30" });
   const response = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  if (!response.ok) throw new Error(`${id}: Skills.sh returned HTTP ${response.status}`);
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
   const { skills } = await response.json();
   const match = skills?.find((skill) => skill.id === id && skill.source === repo);
   if (!Number.isSafeInteger(match?.installs) || match.installs < 0) {
-    throw new Error(`${id}: no valid Skills.sh install count`);
+    throw new Error("нет счётчика установок");
   }
 
-  return [id, match.installs];
+  return match.installs;
 }
 
 async function main() {
-  // The CLI search can return near matches. Write a snapshot only after every
-  // tracked repository/skill pair has an exact, validated result.
-  const entries = await Promise.all(video.map(fetchInstalls));
+  const results = await Promise.allSettled(video.map(fetchInstalls));
+  const installs = {};
+  const unavailable = {};
+  for (const [index, { repo, name }] of video.entries()) {
+    const id = `${repo}/${name}`;
+    const result = results[index];
+    if (result.status === "fulfilled") {
+      installs[id] = result.value;
+    } else {
+      unavailable[id] = result.reason.message;
+      console.warn(`Skills.sh ${id}: ${result.reason.message}`);
+    }
+  }
+
   const snapshot = {
     fetchedAt: new Date().toISOString().slice(0, 10),
     source: "skills.sh",
-    installs: Object.fromEntries(entries),
+    installs,
+    ...(Object.keys(unavailable).length ? { unavailable } : {}),
   };
   fs.writeFileSync("data/video-installs.json", JSON.stringify(snapshot, null, 1) + "\n");
-  console.log(`wrote data/video-installs.json — ${entries.length} skills, ${snapshot.fetchedAt}`);
-  for (const [id, installs] of entries) console.log(`  ${id}: ${installs}`);
+  console.log(`wrote data/video-installs.json — ${Object.keys(installs).length}/${video.length} skills, ${snapshot.fetchedAt}`);
 }
 
 main().catch((error) => {

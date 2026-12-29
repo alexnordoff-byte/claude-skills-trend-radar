@@ -35,46 +35,57 @@ const LANES = {
   slides: "презентации",
   creative: "креатив",
 };
-function starLane(lane) {
-  const part = [];
-  for (const s of skills[lane]) {
-    const value = stars.repos[s.repo];
-    if (value === undefined) continue; // no live number this week — skip, never guess
-    part.push({ id: `${s.repo}/${s.name}`, ...s, lane, value, unit: "stars" });
-  }
-  rows.push(...part.sort((a, b) => b.value - a.value));
+const unavailableSources = new Map();
+const incompleteLanes = new Set();
+const previouslyIncompleteLanes = new Set(prev?.items.filter((item) => item.value === null).map((item) => item.lane));
+for (const lane of Object.keys(LANES)) {
+  const isVideo = lane === "video";
+  const part = skills[lane].map((skill) => {
+    const id = `${skill.repo}/${skill.name}`;
+    const key = isVideo ? id : skill.repo;
+    const value = (isVideo ? video.installs : stars.repos)[key];
+    const item = {
+      ...skill, id, lane, value,
+      unit: isVideo ? "installs" : "stars",
+      source: isVideo ? video.source : undefined,
+    };
+    if (Number.isSafeInteger(value) && value >= 0) return item;
+
+    const provider = isVideo ? "Skills.sh" : "GitHub";
+    const reason = (isVideo ? video : stars).unavailable?.[key] ?? "нет данных";
+    unavailableSources.set(`${provider} · ${key}`, reason);
+    incompleteLanes.add(lane);
+    return { ...item, value: null, reason };
+  });
+  // All valid counts (including zero) precede unavailable rows.
+  rows.push(...part.sort((a, b) => (b.value ?? -1) - (a.value ?? -1)));
 }
-starLane("dev");
-const videoRows = skills.video.map((s) => {
-  const id = `${s.repo}/${s.name}`;
-  const value = video.installs[id];
-  if (!Number.isSafeInteger(value) || value < 0) {
-    throw new Error(`Missing or invalid Skills.sh install count for ${id}`);
-  }
-  return { ...s, id, lane: "video", value, unit: "installs", source: video.source };
-});
-rows.push(...videoRows.sort((a, b) => b.value - a.value));
-for (const lane of ["bots", "slides", "creative"]) starLane(lane);
 
 // ---- movement vs previous snapshot --------------------------------------
 let rank = 0;
 for (const r of rows) {
-  r.rank = ++rank;
+  // Unavailable rows still occupy a table slot. They do not take a rank
+  // or shift the starting number of a subsequent lane.
+  rank++;
+  r.rank = r.value === null ? null : rank;
+  r.move = { label: "—", cls: "" };
+  if (r.value === null) continue;
+
   const was = prevById[r.id] ?? prevById[r.previousId];
   if (!was) { r.move = { label: "НОВОЕ", cls: "" }; continue; }
-  if (was.unit !== r.unit || was.source !== r.source) {
-    r.move = { label: "—", cls: "" };
-    continue;
-  }
-  const d = r.value - was.value;
-  r.delta = d;
+  if (!Number.isSafeInteger(was.value) || was.unit !== r.unit || was.source !== r.source) continue;
+
+  r.delta = r.value - was.value;
+  if (incompleteLanes.has(r.lane) || previouslyIncompleteLanes.has(r.lane)) continue;
   if (was.rank === r.rank) r.move = { label: "=", cls: "same" };
   else if (was.rank > r.rank) r.move = { label: `↑${was.rank - r.rank}`, cls: "up" };
   else r.move = { label: `↓${r.rank - was.rank}`, cls: "down" };
 }
 
 // ---- freshness ----------------------------------------------------------
-const warnings = [];
+const warnings = [...unavailableSources].map(([source, reason]) =>
+  `Источник недоступен · ${source} (${reason}).`
+);
 if (stars.fetchedAt !== today) {
   warnings.push(`Живые данные по звёздам не обновлялись с ${ruDate(stars.fetchedAt)} — показаны прошлые числа.`);
 }
@@ -86,11 +97,11 @@ const count = (lane) => String(rows.filter((r) => r.lane === lane).length);
 
 // ---- render -------------------------------------------------------------
 const row = (r) => `          <tr>
-            <td class="rank${r.rank <= 3 ? " top" : ""}">${String(r.rank).padStart(2, "0")}</td>
+            <td class="rank${r.rank !== null && r.rank <= 3 ? " top" : ""}">${r.rank === null ? "—" : String(r.rank).padStart(2, "0")}</td>
             <td class="skill"><a href="https://github.com/${r.repo}">${esc(r.name)}</a><span class="repo">${esc(r.repo)}</span></td>
             <td class="desc">${esc(r.desc)}</td>
             <td><span class="chip ${r.lane}">${LANES[r.lane]}</span></td>
-            <td class="num val">${nbsp(r.value)}<span class="unit">${r.unit === "stars" ? "звёзд" : "установок"}</span>${
+            <td class="num val">${r.value === null ? `—<span class="unit">${esc(r.reason)}</span>` : `${nbsp(r.value)}<span class="unit">${r.unit === "stars" ? "звёзд" : "установок"}</span>`}${
               r.delta ? `<span class="delta${r.delta > 0 ? " pos" : ""}">${r.delta > 0 ? "+" : ""}${nbsp(r.delta)} за неделю</span>` : ""
             }</td>
             <td><span class="badge ${r.move.cls}">${r.move.label}</span></td>
@@ -107,7 +118,7 @@ const html = fs.readFileSync("template.html", "utf8")
   .replace("{{BOTS}}", count("bots"))
   .replace("{{SLIDES}}", count("slides"))
   .replace("{{CREATIVE}}", count("creative"))
-  .replace("{{WARNINGS}}", warnings.map((w) => `    <p class="warn">${w}</p>`).join("\n"));
+  .replace("{{WARNINGS}}", () => warnings.map((w) => `    <p class="warn">${esc(w)}</p>`).join("\n"));
 
 fs.writeFileSync("index.html", html);
 
